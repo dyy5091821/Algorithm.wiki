@@ -1,7 +1,7 @@
 # RRT算法  
 ## RRT伪代码  
 ```  
-function(qinit, K dq)                             // 根节点qinit  
+function RRT(qinit, K dq)                             // 根节点qinit  
     T.init(qinit);                                // 初始化起始点  
     for k = 1 to K  
         qrand = Sample();  // 随机生成一个点  
@@ -12,4 +12,11 @@ function(qinit, K dq)                             // 根节点qinit
         if qnew != NULL                           // 如果qnew不为空，将qnew添加到树中(T)  
             T.AddNode(qnew);  
     return false;  
+
+function Sample()  
+    p = Random(0, 1.0);  
+    if 0 < p < Prob  
+        return qgoal;  
+    else if Prob < p < 1.0  
+        return RandomNode();
 ```  
