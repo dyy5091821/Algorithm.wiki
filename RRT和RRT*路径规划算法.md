@@ -83,6 +83,10 @@ for each xnear_neighbor
         xnear_neighbor_newparent = xnew_mincost;  
 return xnear_neighbor_newparent;  
 ```  
+|第一部分  |第二部分  |第三部分  |  
+|:-------:|:-------:|:-------:|  
+|||  
+
 ## 算法改进的意义  
 1. 重新选择父节点： 使新生成的节点路径代价尽可能的小；  
 1. 重新布线：使得生成新节点后的随机树减少冗余通路，减少路径代价；  
