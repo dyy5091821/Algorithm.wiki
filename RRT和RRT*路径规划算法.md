@@ -48,13 +48,20 @@ function Sample()
 1. 为x<sub>new</sub> 重新选择父节点；  
 1. 重新布线;  
 ## RRT*算法伪代码  
+### 第一部分与RRT算法相同  
 ```  
 InitializeTree();             // 初始化随机树T  
 for k = 1 to K  
-    RANDOM_STATE();           // 选取随机采样点x<sub>rand</sub>  
-    NEAREST_NEIGHBOR(x<sub>rand</sub>, T);   // 遍历随机树T，寻找采样点x<sub>rand</sub>的最近点x<sub>near</sub>  
-    SELECT_INPUT(x<sub>rand</sub>, x<sub>near</sub>);   // 选择输入量u  
-    NEW_STATE(x<sub>near</sub>, u, dt);    // 生成新的节点x<sub>new</sub>  
-    if obstaclefree(x<sub>new</sub>)       // 判断是否碰撞  
-        return x<sub>new</sub>;
+    xrand = RANDOM_STATE();           // 选取随机采样点xrand    
+    xnear = NEAREST_NEIGHBOR(xrand, T);   // 遍历随机树T，寻找采样点xrand的最近点xnear  
+    u = SELECT_INPUT(xrand, xnear);   // 选择输入量u  
+    xnew = NEW_STATE(xnear, u, dt);    // 生成新的节点xnew  
+    if obstaclefree(xnew)       // 判断是否碰撞  
+        return xnew;  
+```  
+------------  
+### 第二部分为xnew重新选择父节点  
+```  
+xnear_neighbor = findnear_neighbor(T, xnew, r);  // 遍历随机树T，寻找以xnew为圆心r为半径内的临近点xnear_neighbor  
+
 ```  
