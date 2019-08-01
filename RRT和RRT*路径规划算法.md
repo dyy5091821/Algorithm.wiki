@@ -39,8 +39,22 @@ function Sample()
 ## RRT*算法图解  
 [算法图解](https://blog.csdn.net/yuxuan20062007/article/details/88843690)  
 ## 算法简介  
-&emsp;&emsp;RRT*算法能快速的找出初始路径，之后随着采样点的增加，不断地进行优化直到找到目标点或者达到设定的最大循环次数。RRT*算法是渐进优化的，也就是随着迭代次数的增加，得出的路径是越来越优化的，而且永远不可能在有限的时间中得出最优的路径。因此换句话说，要想得出相对满意的优化路径，是需要一定的运算时间的。所以RRT*算法的收敛时间是一个比较突出的研究问题。但不可否认的是，RRT*算法计算出的路径的代价相比RRT来说减小了不少。
+1. RRT*算法能快速的找出初始路径，之后随着采样点的增加，不断地进行优化直到找到目标点或者达到设定的最大循环次数。  
+1. RRT*算法是渐进优化的，也就是随着迭代次数的增加，得出的路径是越来越优化的，而且永远不可能在有限的时间中得出最优的路径。因此换句话说，要想得出相对满意的优化路径，是需要一定的运算时间的。  
+1. 所以RRT*算法的收敛时间是一个比较突出的研究问题。  
+1. 但不可否认的是，RRT*算法计算出的路径的代价相比RRT来说减小了不少。
 ## 算法对比  
 相比较于RRT算法，RRT*算法有两个方面的改进：  
 1. 为x<sub>new</sub> 重新选择父节点；  
-1. 重新布线;
+1. 重新布线;  
+## RRT*算法伪代码  
+```  
+InitializeTree();             // 初始化随机树T  
+for k = 1 to K  
+    RANDOM_STATE();           // 选取随机采样点x<sub>rand</sub>  
+    NEAREST_NEIGHBOR(x<sub>rand</sub>, T);   // 遍历随机树T，寻找采样点x<sub>rand</sub>的最近点x<sub>near</sub>  
+    SELECT_INPUT(x<sub>rand</sub>, x<sub>near</sub>);   // 选择输入量u  
+    NEW_STATE(x<sub>near</sub>, u, dt);    // 生成新的节点x<sub>new</sub>  
+    if obstaclefree(x<sub>new</sub>)       // 判断是否碰撞  
+        return x<sub>new</sub>;
+```  
