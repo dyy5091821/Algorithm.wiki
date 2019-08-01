@@ -59,9 +59,14 @@ for k = 1 to K
     if obstaclefree(xnew)       // 判断是否碰撞  
         return xnew;  
 ```  
-------------  
+------------
 ### 第二部分为xnew重新选择父节点  
 ```  
-xnear_neighbor = findnear_neighbor(T, xnew, r);  // 遍历随机树T，寻找以xnew为圆心r为半径内的临近点xnear_neighbor  
-
+xnear_neighbor = findnear_neighbor(T, xnew, r);  // 遍历随机树T，寻找以xnew为圆心r为半径内的所有点为xnew的临近点集xnear_neighbor  
+Chooseparent(xnew, xnear_neighbor, T);    // 在临近点集xnear_neighbor中选择xnew的父节点  
+for each xnear_neighbor                   // 对于临近点集xnear_neighbor中的每一个点
+    expense = calculate(dist(xnew, xnear_neighbor) + cost(xnear_neighbor, xinit));  // 计算费用  
+    xnear_neighbor_mincost = min(expense);      // 选出费用最小的点xnear_neighbor_mincost  
+    xnew_parent = xnear_neighbor_mincost;       // 费用最小的点xnear_neighbor_mincost就是xnew的父节点xnew_parent  
+return xnew_parent;  
 ```  
