@@ -85,7 +85,7 @@ return xnear_neighbor_newparent;
 ```  
 |第一部分  |第二部分  |第三部分  |  
 |:-------:|:-------:|:-------:|  
-|属于RRT算法部分，找到一个随机点|为xnew重新寻找父节点，为的是将xnew用最小成本连接到树T上。|检查通过xnew到达xnear_neighbor其他点的成本是否比原来更小，是的话链接新线。|  
+|属于RRT算法部分，找到一个随机点xnew。|为xnew重新寻找父节点，为的是将xnew用最小成本连接到树T上。以xnew为圆心，选取半径r画圆,得到圆内所有点xnear_neighbor。计算圆内所有点的花费成本expense,选择花费expense成本最小的那本xnear_neighbor与xnew相连。|检查通过xnew到达xnear_neighbor其他点的成本是否比原来更小，是的话连接新线(连接xnew到xnear_neighbor的线，同时删掉xnear_neighbor与其原来父节点之间的连线。)|  
 
 ## 算法改进的意义  
 1. 重新选择父节点： 使新生成的节点路径代价尽可能的小；  
