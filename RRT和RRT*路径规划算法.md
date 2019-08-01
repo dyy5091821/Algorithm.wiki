@@ -5,7 +5,7 @@
 
 ## RRT伪代码  
 ```  
-function RRT(qinit, K dq)                             // 根节点qinit  
+function RRT(qinit, K dq)                         // 根节点qinit  
     T.init(qinit);                                // 初始化起始点  
     for k = 1 to K  
         qrand = Sample();  // 随机生成一个点  
@@ -38,6 +38,7 @@ function Sample()
 # RRT*算法  
 ## RRT*算法图解  
 [算法图解](https://blog.csdn.net/yuxuan20062007/article/details/88843690)  
+[改进RRT算法--路径规划](https://zhuanlan.zhihu.com/p/51087819)
 ## 算法简介  
 1. RRT*算法能快速的找出初始路径，之后随着采样点的增加，不断地进行优化直到找到目标点或者达到设定的最大循环次数。  
 1. RRT*算法是渐进优化的，也就是随着迭代次数的增加，得出的路径是越来越优化的，而且永远不可能在有限的时间中得出最优的路径。因此换句话说，要想得出相对满意的优化路径，是需要一定的运算时间的。  
@@ -50,23 +51,36 @@ function Sample()
 ## RRT*算法伪代码  
 ### 第一部分与RRT算法相同  
 ```  
-InitializeTree();             // 初始化随机树T  
+InitializeTree();                         // 初始化随机树T  
 for k = 1 to K  
-    xrand = RANDOM_STATE();           // 选取随机采样点xrand    
+    xrand = RANDOM_STATE();               // 选取随机采样点xrand    
     xnear = NEAREST_NEIGHBOR(xrand, T);   // 遍历随机树T，寻找采样点xrand的最近点xnear  
-    u = SELECT_INPUT(xrand, xnear);   // 选择输入量u  
-    xnew = NEW_STATE(xnear, u, dt);    // 生成新的节点xnew  
-    if obstaclefree(xnew)       // 判断是否碰撞  
+    u = SELECT_INPUT(xrand, xnear);       // 选择输入量u  
+    xnew = NEW_STATE(xnear, u, dt);       // 生成新的节点xnew  
+    if obstaclefree(xnew)                 // 判断是否碰撞  
         return xnew;  
 ```  
 ------------
 ### 第二部分为xnew重新选择父节点  
 ```  
 xnear_neighbor = findnear_neighbor(T, xnew, r);  // 遍历随机树T，寻找以xnew为圆心r为半径内的所有点为xnew的临近点集xnear_neighbor  
-Chooseparent(xnew, xnear_neighbor, T);    // 在临近点集xnear_neighbor中选择xnew的父节点  
-for each xnear_neighbor                   // 对于临近点集xnear_neighbor中的每一个点
+Chooseparent(xnew, xnear_neighbor, T);           // 在临近点集xnear_neighbor中选择xnew的父节点  
+for each xnear_neighbor                          // 对于临近点集xnear_neighbor中的每一个点
     expense = calculate(dist(xnew, xnear_neighbor) + cost(xnear_neighbor, xinit));  // 计算费用  
-    xnear_neighbor_mincost = min(expense);      // 选出费用最小的点xnear_neighbor_mincost  
-    xnew_parent = xnear_neighbor_mincost;       // 费用最小的点xnear_neighbor_mincost就是xnew的父节点xnew_parent  
+    xnear_neighbor_mincost = min(expense);       // 选出费用最小的点xnear_neighbor_mincost  
+    xnew_parent = xnear_neighbor_mincost;        // 费用最小的点xnear_neighbor_mincost就是xnew的父节点xnew_parent  
 return xnew_parent;  
 ```  
+------
+### 第三部分重新布线  
+```  
+rewire(T, xnew, xnear_neighbor);  // 为随机树T重新布线  
+for each xnear_neighbor  
+    expense = calculate(dist(xnear_neighbor, xnew) + cost(xnew, xinit));  
+    xnew_mincost = min(expense);  
+    xnear_neighbor_newparent = xnew_mincost;  
+return xnear_neighbor_newparent;  
+```  
+## 算法改进的意义  
+1. 重新选择父节点： 使新生成的节点路径代价尽可能的小；  
+1. 重新布线：使得生成新节点后的随机树减少冗余通路，减少路径代价；  
