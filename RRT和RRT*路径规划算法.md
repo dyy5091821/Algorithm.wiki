@@ -78,8 +78,9 @@ rewire(T, xnew, xnear_neighbor);  // 为随机树T重新布线
 for each xnear_neighbor  
     expense1 = calculate(dist(xnear_neighbor, xnew) + cost(xnew, xinit));  
     expense2 = calculate(cost(xnear_neighbor, xinit));  
-    xnew_mincost = min(expense);  
-    xnear_neighbor_newparent = xnew_mincost;  
+    if (expense1 < expense2)
+        xnew_mincost = xnew;  
+        xnear_neighbor_newparent = xnew_mincost;  
 return xnear_neighbor_newparent;  
 ```  
 ## 算法改进的意义  
